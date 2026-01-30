@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Katalog Produk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header class="bg-orange-500 text-white py-6 text-center shadow">
+  <h1 class="text-3xl font-bold">Katalog Produk</h1>
+  <p class="text-sm">Cari & filter produk favoritmu</p>
+</header>
+
+<!-- SEARCH & FILTER -->
+<section class="max-w-6xl mx-auto p-6">
+  <div class="flex flex-col md:flex-row gap-4">
+    <input 
+      id="searchInput" 
+      type="text" 
+      placeholder="Cari produk (nama / kode)"
+      onkeyup="filterProduct()"
+      class="flex-1 p-3 rounded border focus:outline-none focus:ring focus:ring-orange-300">
+
+    <select 
+      id="categoryFilter"
+      onchange="filterProduct()"
+      class="p-3 rounded border focus:outline-none focus:ring focus:ring-orange-300">
+      <option value="all">Semua Kategori</option>
+      <option value="kaos">Kaos</option>
+      <option value="jaket">Jaket</option>
+      <option value="celana">Celana</option>
+      <option value="sepatu">Sepatu</option>
+      <option value="set">1 Set Outfit</option>
+    </select>
+
+    <button 
+      onclick="filterProduct()"
+      class="bg-orange-500 text-white px-6 rounded hover:bg-orange-600 transition">
+      Search
+    </button>
+  </div>
+</section>
+
+<!-- KATALOG -->
+<main class="max-w-6xl mx-auto px-6 pb-10">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+    <a data-name="kaos polos 001" data-category="kaos"
+       href="https://shopee.co.id" target="_blank"
+       class="product bg-white rounded-xl shadow hover:shadow-xl hover:-translate-y-1 transition">
+      <img src="https://picsum.photos/400/300?1" class="rounded-t-xl">
+      <div class="p-4">
+        <h2 class="font-semibold text-lg">Kaos Polos</h2>
+        <p class="text-orange-500 font-bold">Rp 99.000</p>
+      </div>
+    </a>
+
+    <a data-name="jaket hoodie 002" data-category="jaket"
+       href="https://shopee.co.id" target="_blank"
+       class="product bg-white rounded-xl shadow hover:shadow-xl hover:-translate-y-1 transition">
+      <img src="https://picsum.photos/400/300?2" class="rounded-t-xl">
+      <div class="p-4">
+        <h2 class="font-semibold text-lg">Jaket Hoodie</h2>
+        <p class="text-orange-500 font-bold">Rp 275.000</p>
+      </div>
+    </a>
+
+    <a data-name="celana chino 003" data-category="celana"
+       href="https://shopee.co.id" target="_blank"
+       class="product bg-white rounded-xl shadow hover:shadow-xl hover:-translate-y-1 transition">
+      <img src="https://picsum.photos/400/300?3" class="rounded-t-xl">
+      <div class="p-4">
+        <h2 class="font-semibold text-lg">Celana Chino</h2>
+        <p class="text-orange-500 font-bold">Rp 180.000</p>
+      </div>
+    </a>
+
+    <a data-name="sepatu sneakers 004" data-category="sepatu"
+       href="https://shopee.co.id" target="_blank"
+       class="product bg-white rounded-xl shadow hover:shadow-xl hover:-translate-y-1 transition">
+      <img src="https://picsum.photos/400/300?4" class="rounded-t-xl">
+      <div class="p-4">
+        <h2 class="font-semibold text-lg">Sepatu Sneakers</h2>
+        <p class="text-orange-500 font-bold">Rp 350.000</p>
+      </div>
+    </a>
+
+    <a data-name="set outfit casual 005" data-category="set"
+       href="https://shopee.co.id" target="_blank"
+       class="product bg-white rounded-xl shadow hover:shadow-xl hover:-translate-y-1 transition">
+      <img src="https://picsum.photos/400/300?5" class="rounded-t-xl">
+      <div class="p-4">
+        <h2 class="font-semibold text-lg">1 Set Outfit Casual</h2>
+        <p class="text-orange-500 font-bold">Rp 450.000</p>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<!-- FOOTER ORANGE (UPDATED) -->
+<footer class="bg-orange-500 text-white text-center py-4 mt-10">
+  <p class="text-sm">
+    © 2026 • Design Website by <b>MrPreakher</b>
+  </p>
+</footer>
+
+<script>
+function filterProduct(){
+  const keyword = document.getElementById('searchInput').value.toLowerCase();
+  const category = document.getElementById('categoryFilter').value;
+  const products = document.querySelectorAll('.product');
+
+  products.forEach(product => {
+    const name = product.getAttribute('data-name');
+    const cat = product.getAttribute('data-category');
+
+    const matchName = name.includes(keyword);
+    const matchCat = (category === 'all' || category === cat);
+
+    product.style.display = (matchName && matchCat) ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
